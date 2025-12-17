@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Studio Feedback</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 600px; margin: auto; padding: 20px; }
+    label { display: block; margin-top: 15px; font-weight: bold; }
+    select, input[type="text"], textarea, button { width: 100%; padding: 6px; margin-top: 4px; }
+    input[type="checkbox"], input[type="range"] { width: auto; }
+    button { background: #333; color: white; border: none; padding: 10px; margin-top: 15px; cursor: pointer; }
+    button:hover { background: #555; }
+    .range-container { display: flex; align-items: center; gap: 10px; }
+    .range-container span { font-size: 14px; }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <form action="http://localhost:5000/api/feedback" method="POST">
+    <h2>Studio Feedback</h2>
+
+    <label>Service</label>
+    <select name="service">
+      <option value="Photography">Photography</option>
+      <option value="Training">Training</option>
+      <option value="Workspace">Workspace</option>
+      <option value="Event Hall">Event Hall</option>
+    </select>
+
+    <label>Overall Experience: <span id="overallValue">3</span></label>
+    <div class="range-container">
+      <span>1</span>
+      <input type="range" name="overallExperience" min="1" max="5" value="3"
+             oninput="overallValue.textContent = this.value">
+      <span>5</span>
+    </div>
+
+    <label>Was it easy to book?</label>
+    <input type="checkbox" id="easyBooking" name="easyBooking" value="true" checked>
+    <div id="bookingCommentField" class="hidden">
+      <label>If No, why?</label>
+      <input type="text" name="bookingComment">
+    </div>
+
+    <label>Comfort & Atmosphere: <span id="comfortValue">3</span></label>
+    <div class="range-container">
+      <span>1</span>
+      <input type="range" name="comfortRating" min="1" max="5" value="3"
+             oninput="comfortValue.textContent = this.value">
+      <span>5</span>
+    </div>
+
+    <label>Was equipment in good condition?</label>
+    <input type="checkbox" id="equipmentGood" name="equipmentGood" value="true" checked>
+    <div id="equipmentCommentField" class="hidden">
+      <label>If No, please specify</label>
+      <input type="text" name="equipmentComment">
+    </div>
+
+    <label>Service Quality: <span id="qualityValue">3</span></label>
+    <div class="range-container">
+      <span>1</span>
+      <input type="range" name="serviceQuality" min="1" max="5" value="3"
+             oninput="qualityValue.textContent = this.value">
+      <span>5</span>
+    </div>
+
+    <label>Professionalism: <span id="professionalismValue">3</span></label>
+    <div class="range-container">
+      <span>1</span>
+      <input type="range" name="professionalism" min="1" max="5" value="3"
+             oninput="professionalismValue.textContent = this.value">
+      <span>5</span>
+    </div>
+
+    <label>Would you use us again? <span id="futureValue">3</span></label>
+    <div class="range-container">
+      <span>1</span>
+      <input type="range" name="futureUse" min="1" max="5" value="3"
+             oninput="futureValue.textContent = this.value">
+      <span>5</span>
+    </div>
+
+    <label>Would you recommend us? <span id="recommendValue">3</span></label>
+    <div class="range-container">
+      <span>1</span>
+      <input type="range" name="recommend" min="1" max="5" value="3"
+             oninput="recommendValue.textContent = this.value">
+      <span>5</span>
+    </div>
+
+    <label>Other Comments</label>
+    <textarea name="otherComments"></textarea>
+
+    <button type="submit">Submit</button>
+  </form>
+
+  <script>
+    // Toggle "If No" fields
+    const easyBookingCheckbox = document.getElementById('easyBooking');
+    const bookingCommentField = document.getElementById('bookingCommentField');
+    const equipmentCheckbox = document.getElementById('equipmentGood');
+    const equipmentCommentField = document.getElementById('equipmentCommentField');
+
+    easyBookingCheckbox.addEventListener('change', () => {
+      bookingCommentField.classList.toggle('hidden', easyBookingCheckbox.checked);
+    });
+
+    equipmentCheckbox.addEventListener('change', () => {
+      equipmentCommentField.classList.toggle('hidden', equipmentCheckbox.checked);
+    });
+  </script>
+</body>
+</html>
